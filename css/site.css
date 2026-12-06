@@ -1,0 +1,161 @@
+/* Portfólio Rafael · peças do site fora do mockup: fontes, header responsivo, toast,
+   arquétipos e CTA de framework dentro dos cases. Carregado depois de home.css e pages.css. */
+@font-face{font-family:"RafaelHand";src:url("../fonts/RafaelHand-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"RafaelHand";src:url("../fonts/RafaelHand-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"RafaelHand";src:url("../fonts/RafaelHand-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"RafaelHand";src:url("../fonts/RafaelHand-BoldItalic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
+
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px}
+.skip:focus{top:12px}
+#main:focus{outline:none}
+
+/* Header: menu e idioma agrupados para virar painel no mobile */
+.hd-menu{display:flex;align-items:center;flex:1;gap:12px}
+.hd-r{margin-left:auto}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--raised);color:var(--ink);place-items:center;cursor:pointer;padding:0}
+.menu-btn svg{width:20px;height:20px}
+.menu-btn .i-x{display:none}
+.menu-btn[aria-expanded=true] .i-x{display:block}
+.menu-btn[aria-expanded=true] .i-m{display:none}
+@container page (max-width:760px){
+  .menu-btn{display:grid}
+  .hd-menu{display:none}
+  .hd-menu.open{display:flex;flex-direction:column;align-items:stretch;gap:16px;position:absolute;top:64px;left:0;right:0;background:var(--raised);border-bottom:1px solid var(--line);padding:12px 24px 24px;box-shadow:0 12px 32px rgba(29,29,27,.14);animation:drop .22s var(--ease-out)}
+  .hd-menu.open .nav{display:flex;flex-direction:column;margin:0;gap:2px}
+  .hd-menu.open .nav a{font-size:20px;padding:12px 8px;min-height:52px;display:flex;align-items:center}
+  .hd .wrap{gap:8px}
+  .hd-r{gap:8px}
+  .lang button{min-width:32px;padding:6px 7px}
+  .cta-talk .dot{display:none}
+  .cta-talk{padding:0 16px}
+}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* Toast dos links provisórios */
+.toast{position:fixed;left:50%;bottom:24px;z-index:99;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:var(--r-sm);padding:14px 18px;font-size:15px;line-height:1.4;box-shadow:0 12px 32px rgba(29,29,27,.24);display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px);transition:opacity .22s var(--ease-out),transform .22s var(--ease-out)}
+.toast.open{opacity:1;transform:translate(-50%,0)}
+.toast i{width:10px;height:10px;border-radius:50%;background:var(--orange);flex:none}
+
+/* Home: teaser de recursos sem contadores */
+.tz-side{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.tz-files{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tz-files li{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;font-variation-settings:"MONO" 1}
+.tz-files li.fw{font-variation-settings:"MONO" 0}
+.tz-files svg{width:18px;height:18px;flex:none}
+.tz .bonus{margin-top:8px}
+
+/* Arquétipos dentro do case de personas */
+.arch{background:var(--paper);border-radius:var(--r-lg);padding:32px;border:1.5px solid var(--ink);margin:0 0 56px}
+.arch .h4{margin:8px 0 24px}
+.arch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.ac{background:var(--raised);border-radius:16px;padding:16px 16px 20px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere;transition:transform var(--dur-xs) var(--ease-out),border-color var(--dur-xs) ease}
+@media (hover:hover) and (pointer:fine){.ac:hover{transform:translateY(-3px);border-color:var(--ink)}}
+.ac .ac-dot{width:28px;height:28px;border-radius:50%;background:var(--orange);display:block}
+.ac:nth-child(2n) .ac-dot{background:var(--blue);border-radius:8px}
+.ac:nth-child(3n) .ac-dot{background:var(--ink);border-radius:50% 50% 0 50%}
+.ac b{font-family:var(--display);font-size:19px;line-height:1.15;font-weight:700}
+.ac p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.ac .band{font-variation-settings:"MONO" 1;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ac dl{margin:4px 0 0;display:grid;gap:4px;font-size:14px;line-height:1.4}
+.ac dt{font-variation-settings:"MONO" 1;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ac dd{margin:0 0 6px}
+
+/* CTA de framework dentro dos cases */
+.fw-cta>p:not(.pill){margin:0;font-size:17px;line-height:1.55}
+.fw-cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding-top:16px;border-top:1.5px solid var(--line)}
+.fw-cta-name{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.fw-cta-name svg{width:24px;height:24px;flex:none}
+.swipe-hint{display:none;font-size:13px;color:var(--muted);margin-top:8px}
+@container page (max-width:760px){
+  .swipe-hint{display:block}
+  .arch{padding:24px 16px}
+  .arch-grid{grid-template-columns:minmax(0,1fr)}
+}
+.pre[hidden]{display:none}
+/* cor dos botões-link: vence o "a{color:inherit}" da base */
+.rs a.btn-primary,.rs a.btn-ink,.rs a.btn-accent,.rs a.btn-gl,.rs .cta-talk{color:var(--paper)}
+.rs a.btn-secondary,.rs a.btn-ghost,.rs a.btn-paper{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){
+  .rs a.btn-secondary:hover{color:var(--paper)}
+  .rs a.fill:hover,.rs .cta-talk:hover{color:var(--ink)}
+}
+.hpills .pill{letter-spacing:0;font-family:var(--text)}
+.bonus .hand{white-space:nowrap}
+.mk{min-width:0}.mk-t{flex-wrap:wrap;row-gap:6px}
+/* ícones dentro das trilhas não herdam o traço grosso da trilha */
+.trk .gl svg *,.tj .mk-ic svg *{stroke-width:2}
+.hab .gl{position:static}
+
+/* Trilha vertical dos hábitos (ref. two26): a linha é desenhada pelo JS passando pelos ícones */
+.vt{position:relative;margin-top:64px}
+.vt-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.vt-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:13}
+.vt-svg .rail{stroke:rgba(255,111,0,.26)}
+.vt-svg .ink-path{stroke:var(--orange);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+.vt-list{list-style:none;margin:0;padding:40px 0 24px;position:relative;z-index:1;display:flex;flex-direction:column;gap:150px}
+.vt-it{width:fit-content;max-width:100%}
+.vt-t>span{white-space:nowrap}
+.vt-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-family:var(--display);font-weight:800;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.025em;transition:opacity .4s ease}
+.vt-ic{width:76px;height:76px;border-radius:50%;background:var(--paper);color:var(--blue);border:4px solid var(--orange);display:grid;place-items:center;flex:none;rotate:var(--rt);transform:scale(.55);transition:transform .55s var(--ease-pop),background-color .3s ease}
+.vt-ic svg{width:34px;height:34px;opacity:.35;transition:opacity .3s ease}
+.vt-ic svg *{stroke-width:2}
+.vt-desc{max-width:34ch;border:2px solid var(--orange);border-radius:22px;padding:14px 18px;font-size:16px;line-height:1.45;background:var(--blue-strong);rotate:var(--rt);opacity:0;translate:0 14px;transition:opacity .4s ease,translate .55s var(--ease-out)}
+.vt-it .vt-desc{margin:18px 0 0 clamp(24px,8%,120px)}
+.rs.anim .vt-it:not(.is-on) .vt-t>span:not(.vt-ic){opacity:.35}
+.vt-t>span{transition:opacity .4s ease}
+.vt-it.is-on .vt-ic{transform:none}
+.vt-it.is-on .vt-ic svg{opacity:1}
+.vt-it.is-on .vt-desc{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.vt-ic{transform:none}.vt-ic svg{opacity:1}.vt-desc{opacity:1;translate:none}}
+@container page (max-width:760px){
+  .vt{margin-top:40px}
+  .vt-svg path{stroke-width:9}
+  .vt-list{gap:72px;padding-top:56px}
+  .vt-it{margin-left:0;max-width:100%;width:auto}
+  .vt-t{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;font-size:30px;line-height:1.05}
+  .vt-t>span{white-space:normal;grid-column:2}
+  .vt-t>.vt-ic{grid-column:1;grid-row:1/span 2;width:52px;height:52px;border-width:3px;rotate:0deg}
+  .vt-ic svg{width:24px;height:24px}
+  .vt-it .vt-desc{margin:16px 0 0 66px;font-size:15px;rotate:-2deg}
+}
+
+/* "No que eu acredito": centralizado e mais largo */
+.st .wrap{text-align:center}
+.st .st-text{font-size:clamp(40px,6.2vw,100px);max-width:20ch;margin-left:auto;margin-right:auto}
+.st .st-lead{margin-left:auto;margin-right:auto;max-width:56ch}
+@container page (max-width:760px){.st .st-text{font-size:36px}}
+
+/* Teaser de recursos: cena da pessoa no computador */
+.tz-grid{align-items:center}
+.tz-art{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r-lg);box-shadow:6px 6px 0 var(--ink);rotate:2deg;overflow:hidden;aspect-ratio:4/3}
+.tz-art svg{display:block;width:100%;height:100%}
+.tz-art svg *{transform-box:fill-box}
+.pc-ln{transform-origin:0 50%;transform:scaleX(0)}
+.pc-ok,.pc-spark{transform-origin:50% 50%;transform:scale(0)}
+.pc-head{transform-origin:50% 100%}
+.pc-steam{opacity:0}
+.lv.run .pc-ln{animation:7s cubic-bezier(.65,0,.35,1) infinite}
+.lv.run .l1{animation-name:pcL1}.lv.run .l2{animation-name:pcL2}.lv.run .l3{animation-name:pcL3}.lv.run .l4{animation-name:pcL4}.lv.run .l5{animation-name:pcL5}
+@keyframes pcL1{0%{transform:scaleX(0)}6%,86%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+@keyframes pcL2{0%,8%{transform:scaleX(0)}14%,86%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+@keyframes pcL3{0%,16%{transform:scaleX(0)}22%,86%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+@keyframes pcL4{0%,24%{transform:scaleX(0)}30%,86%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+@keyframes pcL5{0%,32%{transform:scaleX(0)}38%,86%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+.lv.run .pc-ok{animation:pcOk 7s cubic-bezier(.34,1.56,.64,1) infinite}
+.lv.run .pc-spark{animation:pcOk 7s cubic-bezier(.34,1.56,.64,1) .15s infinite}
+@keyframes pcOk{0%,44%{transform:scale(0)}50%,84%{transform:scale(1)}90%,100%{transform:scale(0)}}
+.lv.run .pc-cur{animation:pcBlink 1s steps(1) infinite}
+@keyframes pcBlink{50%{opacity:0}}
+.lv.run .pc-hand{animation:pcTap .24s ease-in-out infinite alternate}
+.lv.run .pc-h2{animation-delay:.12s}
+@keyframes pcTap{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.lv.run .pc-head{animation:pcNod 7s ease-in-out infinite}
+@keyframes pcNod{0%,44%{transform:none}50%{transform:rotate(5deg)}56%{transform:rotate(-2deg)}62%,100%{transform:none}}
+.lv.run .pc-steam{animation:pcSteam 2.6s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes pcSteam{0%{opacity:0;transform:translateY(4px)}30%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){
+  .tz-art *{animation:none!important}
+  .pc-ln,.pc-ok,.pc-spark{transform:none}
+  .pc-steam{opacity:1}
+}
+@container page (max-width:760px){.tz-art{rotate:0deg}}
