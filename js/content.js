@@ -10,10 +10,11 @@ window.LINKS = {
   email: `rafael.caldeiramaia@gmail.com`,
   github: `https://github.com/caldeira-maia`,
   cv: ``,
-  skills: ``,      /* repositório das skills no GitHub (fallback quando a skill não tem url própria) */
-  frameworks: ``,  /* página dos frameworks no Gumroad (fallback quando o framework não tem url própria) */
-  photo: ``,
-  font: ``
+  skills: `https://rafaelcaldeira.gumroad.com/l/pm-ai-skills-pack`,      /* pacote com as 6 skills no Gumroad (fallback quando a skill não tem url própria) */
+  frameworks: `https://rafaelcaldeira.gumroad.com`,  /* loja no Gumroad (fallback quando o framework não tem url própria) */
+  wallpapers: `https://rafaelcaldeira.gumroad.com`,
+  photo: `img/rafael.webp`,
+  font: ``  /* https://rafaelcaldeira.gumroad.com/l/rafael-hand-handwritten-font quando a fonte for publicada */
 };
 
 window.UI = {
@@ -54,7 +55,7 @@ window.UI = {
       lead: `Por isso começo entendendo essa dor de perto, com quem usa e com o dado de uso. Meu forte é transformar o que aprendo ali em produto que as pessoas voltam a usar, e medir se elas continuam.`,
       sign: `Rafael`
     },
-    featured: { overline: `CASES EM DESTAQUE`, h2: `Três produtos, com o resultado na frente`, lead: `Cada case segue a mesma ordem: o problema, o processo e o impacto.`, prev: `Case anterior`, nextC: `Próximo case`, of: `de` },
+    featured: { overline: `CASES EM DESTAQUE`, h2: `Três produtos, começando pelo resultado`, lead: `Cada case segue a mesma ordem: o problema, o processo e o impacto.`, prev: `Case anterior`, nextC: `Próximo case`, of: `de` },
     teaser: {
       overline: `RECURSOS`,
       h2: `Skills e frameworks que eu uso no trabalho`,
@@ -79,15 +80,16 @@ window.UI = {
     resources: {
       overline: `RECURSOS`,
       h1: `Coisas que eu criei e você pode usar`,
-      lead: `Skills que eu escrevi para Claude, ChatGPT e outros LLMs e os frameworks que uso em discovery e priorização. De bônus, a fonte da minha letra.`,
-      filters: { all: `Todos`, font: `Fonte`, skills: `Skills`, frameworks: `Frameworks` },
+      lead: `Skills que eu escrevi para Claude, ChatGPT e outros LLMs, os frameworks que uso em discovery e priorização, wallpapers e a fonte da minha letra.`,
+      filters: { all: `Todos`, font: `Fonte`, skills: `Skills`, frameworks: `Frameworks`, wallpapers: `Wallpapers` },
       tester: `Escreva algo para testar`,
       testerDefault: `isso mudou tudo`,
       styles: [`Regular`, `Italic`, `Bold`, `Bold Italic`],
       fontTitle: `RafaelHand`,
       fontP: `Fonte feita a partir da minha caligrafia, em quatro estilos. Serve para anotação, comentário à margem e assinatura.`,
       fontFor: `Para quem quer um toque manuscrito em apresentação, post ou protótipo.`,
-      fontFormat: `OTF e WOFF2 · 4 estilos`,
+      fontFormat: `OTF, TTF e WOFF2 · 4 estilos`,
+      fontPrice: `Grátis · uso pessoal e educacional`,
       downloadFont: `Baixar a fonte`,
       getSkill: `Pegar a skill`,
       getFramework: `Quero o framework`,
@@ -96,7 +98,12 @@ window.UI = {
       skillsH: `Skills para LLMs`,
       skillsP: `Instruções que fazem o modelo seguir um método de trabalho, passo a passo, com critério de qualidade.`,
       frameworksH: `Frameworks`,
-      frameworksP: `Os modelos que eu uso para levar discovery e priorização a um formato repetível.`
+      frameworksP: `Os modelos que eu uso para levar discovery e priorização a um formato repetível.`,
+      bundle: `Pacote com as 6 skills`,
+      wallpapersH: `Wallpapers`,
+      wallpapersP: `Padrões do mesmo sistema visual deste portfólio, na resolução nativa de cada MacBook e iPhone recente.`,
+      getWallpapers: `Quero os wallpapers`,
+      priceLabel: `Uso`
     },
     about: {
       overline: `SOBRE`,
@@ -206,15 +213,16 @@ window.UI = {
     resources: {
       overline: `RESOURCES`,
       h1: `Things I made that you can use`,
-      lead: `Skills I wrote for Claude, ChatGPT and other LLMs and the frameworks I use in discovery and prioritization. As a bonus, the font made from my handwriting.`,
-      filters: { all: `All`, font: `Font`, skills: `Skills`, frameworks: `Frameworks` },
+      lead: `Skills I wrote for Claude, ChatGPT and other LLMs, the frameworks I use in discovery and prioritization, wallpapers and the font made from my handwriting.`,
+      filters: { all: `All`, font: `Font`, skills: `Skills`, frameworks: `Frameworks`, wallpapers: `Wallpapers` },
       tester: `Type something to try it`,
       testerDefault: `this changed everything`,
       styles: [`Regular`, `Italic`, `Bold`, `Bold Italic`],
       fontTitle: `RafaelHand`,
       fontP: `A font made from my handwriting, in four styles. Good for notes, margin comments and signatures.`,
       fontFor: `For anyone who wants a handwritten touch in a deck, a post or a prototype.`,
-      fontFormat: `OTF and WOFF2 · 4 styles`,
+      fontFormat: `OTF, TTF and WOFF2 · 4 styles`,
+      fontPrice: `Free · personal and educational use`,
       downloadFont: `Download the font`,
       getSkill: `Get the skill`,
       getFramework: `Get the framework`,
@@ -223,7 +231,12 @@ window.UI = {
       skillsH: `Skills for LLMs`,
       skillsP: `Instructions that make the model follow a working method, step by step, with a quality bar.`,
       frameworksH: `Frameworks`,
-      frameworksP: `The models I use to make discovery and prioritization repeatable.`
+      frameworksP: `The models I use to make discovery and prioritization repeatable.`,
+      bundle: `Pack with all 6 skills`,
+      wallpapersH: `Wallpapers`,
+      wallpapersP: `Patterns from the same visual system as this portfolio, at native resolution for every recent MacBook and iPhone.`,
+      getWallpapers: `Get the wallpapers`,
+      priceLabel: `Use`
     },
     about: {
       overline: `ABOUT`,
@@ -275,16 +288,20 @@ window.UI = {
 /* Recursos */
 window.RESOURCES = {
   skills: [
-    { id: `product-doc-writer`, url: ``, pt: { p: `Faz uma entrevista rápida com você e escreve um PRD, um resumo para stakeholders, um registro de riscos, um plano de ação ou um resumo executivo.`, for: `PMs que escrevem PRD, briefing e plano de ação` }, en: { p: `Runs a quick interview with you, then writes a PRD, a stakeholder brief, a risk log, an action plan or an executive summary.`, for: `PMs who write PRDs, briefs and action plans` } },
-    { id: `presentation-maker`, url: ``, pt: { p: `Transforma um relatório, uma análise ou um tema em um deck visual que termina em plano de ação.`, for: `Quem precisa levar dados para uma reunião` }, en: { p: `Turns a report, an analysis or a topic into a visual deck that ends in an action plan.`, for: `Anyone who takes data into a meeting` } },
-    { id: `ui-design-rules`, url: ``, pt: { p: `Audita e constrói telas, slides e dashboards com princípios de layout e regras de UX, e devolve correções exatas por severidade.`, for: `Designers e PMs que revisam interface` }, en: { p: `Audits and builds screens, slides and dashboards with layout principles and UX rules, and returns exact fixes by severity.`, for: `Designers and PMs who review interfaces` } },
-    { id: `ux-laws-audit`, url: ``, pt: { p: `Confere um design contra as 30 Laws of UX e devolve um scorecard por lei, com os achados priorizados.`, for: `Times de produto que querem critério além do gosto` }, en: { p: `Checks a design against the 30 Laws of UX and returns a scorecard per law, with prioritized findings.`, for: `Product teams who want criteria beyond taste` } },
-    { id: `data-analysis`, url: ``, pt: { p: `Analisa dados e mudanças de métrica com denominador declarado, segmentos separados e cuidado com sazonalidade e causa.`, for: `PMs que leem métrica toda semana` }, en: { p: `Analyzes data and metric changes with a stated denominator, separate segments and care with seasonality and causation.`, for: `PMs who read metrics every week` } },
-    { id: `portfolio-builder`, url: ``, pt: { p: `Escreve cases de produto, monta a home do portfólio e audita com scorecard, sem inventar número nem história.`, for: `PMs montando ou revisando o portfólio` }, en: { p: `Writes product cases, structures the portfolio home and audits it with a scorecard, without inventing numbers or stories.`, for: `PMs building or reviewing a portfolio` } }
+    { id: `product-doc-writer`, url: `https://rafaelcaldeira.gumroad.com/l/prd-writer-ai-skill`, pt: { p: `Faz uma entrevista rápida com você e escreve um PRD, um resumo para stakeholders, um registro de riscos, um plano de ação ou um resumo executivo.`, for: `PMs que escrevem PRD, briefing e plano de ação` }, en: { p: `Runs a quick interview with you, then writes a PRD, a stakeholder brief, a risk log, an action plan or an executive summary.`, for: `PMs who write PRDs, briefs and action plans` } },
+    { id: `presentation-maker`, url: `https://rafaelcaldeira.gumroad.com/l/slide-deck-ai-skill`, pt: { p: `Transforma um relatório, uma análise ou um tema em um deck visual que termina em plano de ação.`, for: `Quem precisa levar dados para uma reunião` }, en: { p: `Turns a report, an analysis or a topic into a visual deck that ends in an action plan.`, for: `Anyone who takes data into a meeting` } },
+    { id: `ui-design-rules`, url: `https://rafaelcaldeira.gumroad.com/l/ui-design-review-ai-skill`, pt: { p: `Audita e constrói telas, slides e dashboards com princípios de layout e regras de UX, e devolve correções exatas por severidade.`, for: `Designers e PMs que revisam interface` }, en: { p: `Audits and builds screens, slides and dashboards with layout principles and UX rules, and returns exact fixes by severity.`, for: `Designers and PMs who review interfaces` } },
+    { id: `ux-laws-audit`, url: `https://rafaelcaldeira.gumroad.com/l/laws-of-ux-audit-ai-skill`, pt: { p: `Confere um design contra as 30 Laws of UX e devolve um scorecard por lei, com os achados priorizados.`, for: `Times de produto que querem critério além do gosto` }, en: { p: `Checks a design against the 30 Laws of UX and returns a scorecard per law, with prioritized findings.`, for: `Product teams who want criteria beyond taste` } },
+    { id: `data-analysis`, url: `https://rafaelcaldeira.gumroad.com/l/metrics-analysis-ai-skill`, pt: { p: `Analisa dados e mudanças de métrica com denominador declarado, segmentos separados e cuidado com sazonalidade e causa.`, for: `PMs que leem métrica toda semana` }, en: { p: `Analyzes data and metric changes with a stated denominator, separate segments and care with seasonality and causation.`, for: `PMs who read metrics every week` } },
+    { id: `portfolio-builder`, url: `https://rafaelcaldeira.gumroad.com/l/portfolio-case-study-ai-skill`, pt: { p: `Escreve cases de produto, monta a home do portfólio e audita com scorecard, sem inventar número nem história.`, for: `PMs montando ou revisando o portfólio` }, en: { p: `Writes product cases, structures the portfolio home and audits it with a scorecard, without inventing numbers or stories.`, for: `PMs building or reviewing a portfolio` } }
   ],
   frameworks: [
-    { id: `personas`, url: ``, pt: { t: `Personas a partir de entrevista e dado de uso`, p: `O roteiro que eu uso para montar personas a partir de entrevista, visita e dado de uso, com as dores de cada perfil de usuário.`, for: `Quem faz produto para mais de um perfil de usuário`, format: `PDF e EPUB` }, en: { t: `Personas from interviews and usage data`, p: `The guide I use to build personas from interviews, on-site visits and usage data, with each user profile's pains.`, for: `Anyone building for more than one type of user`, format: `PDF and EPUB` } },
-    { id: `signals`, url: ``, pt: { t: `Matriz de sinais e alavancas`, p: `Do problema mapeado à alavanca priorizada por impacto em receita, separando o que já tem dono do que ninguém está cuidando.`, for: `Quem precisa priorizar um portfólio`, format: `PDF e EPUB` }, en: { t: `Signals and levers matrix`, p: `From mapped problem to a lever prioritized by revenue impact, separating what already has an owner from what nobody is handling.`, for: `Anyone who has to prioritize a portfolio`, format: `PDF and EPUB` } }
+    { id: `personas`, url: `https://rafaelcaldeira.gumroad.com/l/data-driven-personas-playbook`, pt: { t: `Personas a partir de entrevista e dado de uso`, p: `O roteiro que eu uso para montar personas a partir de entrevista, visita e dado de uso, com as dores de cada perfil de usuário.`, for: `Quem faz produto para mais de um perfil de usuário`, format: `PDF e EPUB` }, en: { t: `Personas from interviews and usage data`, p: `The guide I use to build personas from interviews, on-site visits and usage data, with each user profile's pains.`, for: `Anyone building for more than one type of user`, format: `PDF and EPUB` } },
+    { id: `signals`, url: `https://rafaelcaldeira.gumroad.com/l/problem-prioritization-framework`, pt: { t: `Matriz de sinais e alavancas`, p: `Do problema mapeado à alavanca priorizada por impacto em receita, separando o que já tem dono do que ninguém está cuidando.`, for: `Quem precisa priorizar um portfólio`, format: `PDF e EPUB` }, en: { t: `Signals and levers matrix`, p: `From mapped problem to a lever prioritized by revenue impact, separating what already has an owner from what nobody is handling.`, for: `Anyone who has to prioritize a portfolio`, format: `PDF and EPUB` } }
+  ],
+  wallpapers: [
+    { id: `bold`, img: `img/wallpapers/bold.webp`, url: `https://rafaelcaldeira.gumroad.com/l/bold-geometric-wallpapers`, pt: { t: `Bold Geometric`, p: `Três padrões com formas chapadas em fundo azul e laranja: azul doodle, laranja orgânico e azul pílulas.`, for: `Quem gosta de uma tela com cor forte`, format: `36 PNG · 5 MacBooks e 7 iPhones` }, en: { t: `Bold Geometric`, p: `Three patterns with flat shapes on strong blue and orange backgrounds: blue doodle, orange organic and blue pills.`, for: `Anyone who likes a screen with strong color`, format: `36 PNG · 5 MacBooks and 7 iPhones` } },
+    { id: `calm`, img: `img/wallpapers/calm.webp`, url: `https://rafaelcaldeira.gumroad.com/l/minimal-paper-wallpapers`, pt: { t: `Minimal Paper`, p: `Três padrões leves em fundo de papel: grade, discos e faixa, com poucas formas em azul, laranja e preto.`, for: `Quem prefere uma tela clara e calma`, format: `36 PNG · 5 MacBooks e 7 iPhones` }, en: { t: `Minimal Paper`, p: `Three light patterns on a paper background: grid, discs and band, with a few shapes in blue, orange and black.`, for: `Anyone who prefers a light, calm screen`, format: `36 PNG · 5 MacBooks and 7 iPhones` } }
   ]
 };
 

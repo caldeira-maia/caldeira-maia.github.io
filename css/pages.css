@@ -416,3 +416,10 @@
   .cv-extra{grid-template-columns:minmax(0,1fr);gap:32px}
   .ft.ft-s h2{font-size:48px}
 }
+
+/* Recursos: link do pacote de skills e cards de wallpaper */
+.res-bundle{display:inline-flex;align-items:center;gap:8px;margin:-16px 0 32px;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.res-bundle svg{width:18px;height:18px}
+.res-bundle:hover{color:var(--ink)}
+.rc-wp .rc-img{margin:-28px -28px 4px;aspect-ratio:3/2;background:var(--paper);border-bottom:1.5px solid var(--ink);overflow:hidden}
+.rc-wp .rc-img img{width:100%;height:100%;object-fit:cover;display:block}

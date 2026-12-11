@@ -290,15 +290,19 @@
     const fw = RES.frameworks.map((s, i) => `<article class="rc" style="--k:${i % 3}"><div class="rc-name"><span class="ic" style="background:var(--orange-tint)">${I.frame}</span></div><h3 class="h4">${esc(s[lang].t)}</h3><p>${esc(s[lang].p)}</p>
       <dl class="kv"><dt>${esc(r.forLabel)}</dt><dd>${esc(s[lang].for)}</dd><dt>${esc(r.formatLabel)}</dt><dd>${esc(s[lang].format)}</dd></dl>
       <a class="btn btn-ghost fill" ${urlAttrs(s.url, 'frameworks')}><span>${esc(r.getFramework)}</span>${I.arr}</a></article>`).join('');
+    const wp = RES.wallpapers.map((s, i) => `<article class="rc rc-wp" style="--k:${i % 3}"><div class="rc-img"><img src="${esc(s.img)}" alt="" loading="lazy"></div><h3 class="h4">${esc(s[lang].t)}</h3><p>${esc(s[lang].p)}</p>
+      <dl class="kv"><dt>${esc(r.forLabel)}</dt><dd>${esc(s[lang].for)}</dd><dt>${esc(r.formatLabel)}</dt><dd>${esc(s[lang].format)}</dd></dl>
+      <a class="btn btn-ghost fill" ${urlAttrs(s.url, 'wallpapers')}><span>${esc(r.getWallpapers)}</span>${I.arr}</a></article>`).join('');
     return `<section class="sec s-paper bg-grid ph-sec"><div class="wrap">
       <p class="ov">${esc(r.overline)}</p>
       ${linesHTML('h1', 'h1', r.h1)}
       <div class="ph-row"><p class="lead">${esc(r.lead)}</p></div>
-      ${segHTML(r.overline, [['all', f.all], ['skills', f.skills], ['frameworks', f.frameworks], ['font', f.font]], 'res')}
+      ${segHTML(r.overline, [['all', f.all], ['skills', f.skills], ['frameworks', f.frameworks], ['wallpapers', f.wallpapers], ['font', f.font]], 'res')}
     </div></section>
     <section class="sec s-paper bg-organic res-body"><div class="wrap">
-      <div class="res-block" data-cat="skills">${linesHTML('h2', 'h3', r.skillsH, '', false)}<p>${esc(r.skillsP)}</p><div class="res-grid grp">${skills}</div></div>
+      <div class="res-block" data-cat="skills">${linesHTML('h2', 'h3', r.skillsH, '', false)}<p>${esc(r.skillsP)}</p><a class="res-bundle" ${linkAttrs('skills')}>${esc(r.bundle)}${I.arr}</a><div class="res-grid grp">${skills}</div></div>
       <div class="res-block" data-cat="frameworks">${linesHTML('h2', 'h3', r.frameworksH, '', false)}<p>${esc(r.frameworksP)}</p><div class="res-grid grp">${fw}</div></div>
+      <div class="res-block" data-cat="wallpapers">${linesHTML('h2', 'h3', r.wallpapersH, '', false)}<p>${esc(r.wallpapersP)}</p><div class="res-grid grp">${wp}</div></div>
       <div class="res-block" data-cat="font"><div class="font-card">
         <div class="font-stage bg-grid">
           <p class="font-out st-0" id="font-out" aria-live="polite"></p>
@@ -306,7 +310,7 @@
             <div class="font-styles" role="group" aria-label="RafaelHand">${r.styles.map((s, i) => `<button type="button" aria-pressed="${i === 0}" data-st="${i}">${esc(s)}</button>`).join('')}</div></div>
         </div>
         <div class="font-info"><p class="ov">${esc(f.font)}</p><h2 class="h3">${esc(r.fontTitle)}</h2><p>${esc(r.fontP)}</p>
-          <dl class="kv"><dt>${esc(r.forLabel)}</dt><dd>${esc(r.fontFor)}</dd><dt>${esc(r.formatLabel)}</dt><dd>${esc(r.fontFormat)}</dd></dl>
+          <dl class="kv"><dt>${esc(r.forLabel)}</dt><dd>${esc(r.fontFor)}</dd><dt>${esc(r.formatLabel)}</dt><dd>${esc(r.fontFormat)}</dd><dt>${esc(r.priceLabel)}</dt><dd>${esc(r.fontPrice)}</dd></dl>
           <a class="btn btn-accent mag" ${linkAttrs('font')}><span class="mag-in">${I.download}${esc(r.downloadFont)}</span></a></div>
       </div></div>
     </div></section>`;
