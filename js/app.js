@@ -306,8 +306,7 @@
       <div class="res-block" data-cat="font"><div class="font-card">
         <div class="font-stage bg-grid">
           <p class="font-out st-0" id="font-out" aria-live="polite"></p>
-          <div class="tester"><label for="font-in">${esc(r.tester)}</label><input id="font-in" type="text" maxlength="60" value="${esc(r.testerDefault)}" autocomplete="off">
-            <div class="font-styles" role="group" aria-label="RafaelHand">${r.styles.map((s, i) => `<button type="button" aria-pressed="${i === 0}" data-st="${i}">${esc(s)}</button>`).join('')}</div></div>
+          <div class="tester"><label for="font-in">${esc(r.tester)}</label><input id="font-in" type="text" maxlength="60" value="${esc(r.testerDefault)}" autocomplete="off"></div>
         </div>
         <div class="font-info"><p class="ov">${esc(f.font)}</p><h2 class="h3">${esc(r.fontTitle)}</h2><p>${esc(r.fontP)}</p>
           <dl class="kv"><dt>${esc(r.forLabel)}</dt><dd>${esc(r.fontFor)}</dd><dt>${esc(r.formatLabel)}</dt><dd>${esc(r.fontFormat)}</dd><dt>${esc(r.priceLabel)}</dt><dd>${esc(r.fontPrice)}</dd></dl>
