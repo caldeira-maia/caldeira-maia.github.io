@@ -14,7 +14,7 @@ window.LINKS = {
   frameworks: `https://rafaelcaldeira.gumroad.com`,  /* loja no Gumroad (fallback quando o framework não tem url própria) */
   wallpapers: `https://rafaelcaldeira.gumroad.com`,
   photo: `img/rafael.webp`,
-  font: ``  /* https://rafaelcaldeira.gumroad.com/l/rafael-hand-handwritten-font quando a fonte for publicada */
+  font: `https://rafaelcaldeira.gumroad.com/l/rafael-hand-handwritten-font`
 };
 
 window.UI = {
