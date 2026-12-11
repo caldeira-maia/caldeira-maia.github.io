@@ -9,6 +9,7 @@ window.LINKS = {
   linkedin: `https://www.linkedin.com/in/rafael-santos-silva0/`,
   email: `rafael.caldeiramaia@gmail.com`,
   github: `https://github.com/caldeira-maia`,
+  gumroad: `https://rafaelcaldeira.gumroad.com`,
   cv: ``,
   skills: `https://rafaelcaldeira.gumroad.com/l/pm-ai-skills-pack`,      /* pacote com as 6 skills no Gumroad (fallback quando a skill não tem url própria) */
   frameworks: `https://rafaelcaldeira.gumroad.com`,  /* loja no Gumroad (fallback quando o framework não tem url própria) */

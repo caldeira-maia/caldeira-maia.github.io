@@ -21,6 +21,7 @@
     email: sv('<rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7l8 6 8-6"></path>'),
     linkedin: sv('<rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"></path>'),
     github: sv('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"></path>'),
+    gumroad: sv('<path d="M5.5 8h13l-1 12.5h-11z"></path><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"></path>'),
     cv: sv('<path d="M7 3.5h7l4.5 4.5v12.5H7z"></path><path d="M14 3.5V8h4.5M10 13h5.5M10 16.5h5.5"></path>'),
     download: `<svg class="dl-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>`,
     close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>`,
@@ -107,6 +108,7 @@
       { k: 'email', label: t.ft.email, attrs: linkAttrs('email') },
       { k: 'linkedin', label: 'LinkedIn', attrs: linkAttrs('linkedin') },
       { k: 'github', label: 'GitHub', attrs: linkAttrs('github') },
+      { k: 'gumroad', label: 'Gumroad', attrs: linkAttrs('gumroad') },
       { k: 'cv', label: t.ft.cv, attrs: linkAttrs('cv') }
     ];
   }
@@ -343,7 +345,8 @@
       `<a class="btn btn-primary mag" ${linkAttrs('email')}><span class="mag-in">${I.email}${esc(t.contact.email)}</span></a>`,
       `<a class="btn btn-gl" href="#sobre" data-scroll="cv">${I.cv}${esc(t.cvShort)}</a>`,
       `<a class="btn btn-gl" ${linkAttrs('linkedin')}>${I.linkedin}LinkedIn</a>`,
-      `<a class="btn btn-gl" ${linkAttrs('github')}>${I.github}GitHub</a>`
+      `<a class="btn btn-gl" ${linkAttrs('github')}>${I.github}GitHub</a>`,
+      `<a class="btn btn-gl" ${linkAttrs('gumroad')}>${I.gumroad}Gumroad</a>`
     ].join('');
     const rots = ['-2deg', '3deg', '-3deg'];
     const outside = a.outside.map((o, i) => `<article class="oc" style="--rot:${rots[i]};--c:${i}"><div class="oc-art lv ${ART.lv[i][0]}">${tr(ART.lv[i][1])}</div><h3 class="h3">${esc(o.t)}</h3><p>${esc(o.p)}</p></article>`).join('');
